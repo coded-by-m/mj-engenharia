@@ -38,3 +38,6 @@ next-env.d.ts
 
 # playwright MCP screenshots/snapshots (tooling output)
 .playwright-mcp/
+
+# raw client renders (BMP, ~70 MB); optimized sources live in assets/Projetos
+/docs/project/

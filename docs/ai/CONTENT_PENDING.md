@@ -78,3 +78,10 @@ Relevant content is missing and may affect implementation. Use clearly-marked pl
 **Impact:** The site renders Archivo / Archivo Narrow / Inter, while the brand manual and `DESIGN_SYSTEM.md` specify Montserrat / Barlow Condensed / Inter.
 **Used in:** Whole site (`app/layout.tsx`, `app/globals.css`).
 **Requirements:** Approve Archivo and update the docs, or return to the manual's fonts.
+
+### CNT-012 — Projeto 04 (Projetos section) data
+**Type:** Proof / project facts
+**Status:** Received 2026-12-14; in use in `lib/site.ts` (entry `escola-ginasio`). Brief saved as `assets/Projetos/Projeto 04/SMSCIs.txt`.
+**Impact:** 4th project block in Projetos: name, occupancy, area, floors, systems.
+**Used in:** Projetos (`lib/site.ts`).
+**Notes:** Area rounded to 4.191 m² like the other projects. "Sistema de GLP" is shown as "Central de GLP", the same label as the other projects. Facade signage was inpainted out of the arq render to keep the client anonymous; originals stay in `docs/project/`.

@@ -1,0 +1,15 @@
+Projeto: Escola - baixa complexidade
+Ocupação da edificação: Edificação Mista - Escola Geral (E-1) e Ginásio com arquibancada (F-3)
+Área de projeto preventivo: 4.190,85 m²
+Nº de pavimentos: 3 pavimentos
+Sistemas do projeto preventivo
+I. Sistema Preventivo por Extintores;
+II. Sistema Hidráulico Preventivo;
+III. Sistema de Saídas de Emergência;
+IV. Sistema de Iluminação de Emergência;
+V. Sinalização para Abandono do Local;
+VI. Brigadista de Incêndio Voluntário;
+VII. Controle de Materiais e Acabamento;
+VIII. Instalações de Baixa Tensão;
+IX. Proteção Estrutural (TRRF);
+X. Sistema de GLP;

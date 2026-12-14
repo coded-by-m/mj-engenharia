@@ -240,6 +240,44 @@ export const projects = [
       { src: "/img/projetos/projeto-03-equip-1.jpg", label: "Equipamentos" },
     ],
   },
+  {
+    // Facade signage was inpainted out of the arq render (anonymization).
+    id: "escola-ginasio",
+    name: "Escola de baixa complexidade",
+    occupancy: "Mista · Escola (E-1) e ginásio com arquibancada (F-3)",
+    area: "4.191 m²",
+    floors: "3 pavimentos",
+    images: {
+      arq: "/img/projetos/projeto-04-arq.jpg",
+      ppci: "/img/projetos/projeto-04-ppci.jpg",
+      xray: "/img/projetos/projeto-04-xray.jpg",
+    },
+    alt: {
+      arq: "Modelo BIM da arquitetura da escola com ginásio — blocos de salas, pátio interno e cobertura.",
+      ppci: "Rede do projeto preventivo da escola — tubulação de hidrantes, reservatórios elevados e rede de GLP.",
+    },
+    systems: {
+      highlight: [
+        "Hidrantes",
+        "Iluminação de emergência",
+        "Saídas de emergência",
+        "Proteção estrutural (TRRF)",
+        "Central de GLP",
+      ],
+      rest: [
+        "Extintores",
+        "Sinalização de abandono",
+        "Brigada de incêndio",
+        "Controle de materiais e acabamento",
+        "Instalações de baixa tensão",
+      ],
+    },
+    details: [
+      { src: "/img/projetos/projeto-04-equip-1.jpg", label: "Nicho de regulagem de gás" },
+      { src: "/img/projetos/projeto-04-equip-2.jpg", label: "Central de GLP" },
+      { src: "/img/projetos/projeto-04-equip-3.jpg", label: "Cilindros e regulador de pressão" },
+    ],
+  },
 ] as const;
 
 /** Audience segments. */

@@ -1,7 +1,7 @@
 // Build the "x-ray" composite for the before/after slider: the architecture
 // render with the PPCI network keyed in on top. Source renders share the same
 // camera, so the network lands exactly inside the building footprint.
-// Run: node scripts/generate-xray.mjs
+// Run: node scripts/generate-xray.mjs [filter]  (e.g. "projeto-04" → only matching outputs)
 import sharp from "sharp";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
@@ -14,11 +14,15 @@ const jobs = [
   ["Centro comercial/Centro Comercial_arq.jpg", "Centro comercial/Centro Comercial_arq e preventivo.jpg", "projeto-01-xray.jpg"],
   ["Edificação pública/Edificação pública_arq.jpg", "Edificação pública/Edificação pública_arq e preventivo.jpg", "projeto-02-xray.jpg"],
   ["Escola/Escola com arq.jpg", "Escola/Escola com arq e inc.jpg", "projeto-03-xray.jpg"],
+  ["Projeto 04/Projeto 04_arq.jpg", "Projeto 04/Projeto 04_preventivo.jpg", "projeto-04-xray.jpg"],
 ];
+
+const filter = process.argv[2];
 
 const WIDTH = 1600;
 
 for (const [arqRel, ppciRel, dst] of jobs) {
+  if (filter && !dst.includes(filter)) continue;
   // Key out the gray background of the PPCI render → keep only pipes/tanks.
   const { data, info } = await sharp(path.join(src, ppciRel))
     .raw()
