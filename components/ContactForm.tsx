@@ -18,6 +18,29 @@ const serviceOptions = [
 type Status = "idle" | "opened" | "blocked";
 type Errors = Partial<Record<"nome" | "telefone" | "email" | "servico", string>>;
 
+declare global {
+  interface Window {
+    /** Public API of the Coded Tracker (script tag in app/layout.tsx). */
+    codedInsights?: {
+      track(name: string, properties?: { element_id?: string; section_role?: string }): void;
+    };
+  }
+}
+
+/**
+ * The tracker's automatic `form_submit` also fires when validation fails (the
+ * form is noValidate). This event is sent only for valid submissions, and the
+ * Coded Insights goal "Contato pelo formulário" counts it: renaming it here
+ * breaks the goal. Never pass field contents.
+ */
+function trackValidSubmit() {
+  try {
+    window.codedInsights?.track("contact.form_success", { element_id: "contact-form" });
+  } catch {
+    // Analytics must never block the lead.
+  }
+}
+
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 /**
@@ -80,10 +103,15 @@ export function ContactForm() {
       .filter(Boolean)
       .join("\n");
 
+    trackValidSubmit();
+
     const url = whatsappUrl(text);
     setWaLink(url);
 
-    const win = window.open(url, "_blank", "noopener,noreferrer");
+    // No "noopener" feature here: it makes window.open always return null, which
+    // reads as a blocked popup. Cut the opener link by hand instead.
+    const win = window.open(url, "_blank");
+    if (win) win.opener = null;
     setStatus(win ? "opened" : "blocked");
   }
 
